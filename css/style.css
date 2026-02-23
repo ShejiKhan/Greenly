@@ -8,14 +8,18 @@
     --color-surface: #ffffff;
     --color-surface-muted: #f7f8fb;
     --color-primary: #228B22;
-    --color-primary-dark: #228B22;
+    --color-primary-dark: #1a6b1a;
+    --color-primary-light: #2ea832;
     --color-accent: #f5b400;
+    --color-accent-light: #ffc947;
     --color-text: #1A1A1A;
     --color-text-muted: #1A4D2E;
     --color-border: #e5e7eb;
     --color-border-strong: #d1d5db;
-    --color-footer-bg: #333333;
+    --color-footer-bg: #1f1f1f;
     --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.12);
+    --shadow-md: 0 10px 25px rgba(34, 139, 34, 0.15);
+    --shadow-lg: 0 25px 60px rgba(34, 139, 34, 0.2);
     --radius-lg: 24px;
     --radius-md: 16px;
     --radius-pill: 10px;
@@ -23,6 +27,8 @@
     --nav-height: 80px;
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --gradient-primary: linear-gradient(135deg, #228B22 0%, #1a6b1a 100%);
+    --gradient-accent: linear-gradient(135deg, #f5b400 0%, #ffc947 100%);
 }
 
 /* Animations – respect reduced motion */
@@ -159,10 +165,11 @@ main {
     position: sticky;
     top: 0;
     z-index: 20;
-    background-color: rgba(255, 255, 255, 0.8);
-    -webkit-backdrop-filter: blur(18px);
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid rgba(229, 231, 235, 0.8);
+    background-color: rgba(255, 255, 255, 0.85);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(34, 139, 34, 0.08);
+    box-shadow: 0 2px 12px rgba(34, 139, 34, 0.05);
     animation: fadeInDown 0.5s var(--ease-out-expo) both;
 }
 
@@ -285,45 +292,71 @@ main {
     border-radius: var(--radius-pill);
     border: none;
     cursor: pointer;
-    font-weight: 500;
-    padding: 10px 24px;
+    font-weight: 600;
+    padding: 12px 28px;
     font-size: 0.95rem;
-    transition: background-color 0.22s var(--ease-out-expo), color 0.22s ease, box-shadow 0.22s ease, transform 0.22s var(--ease-out-expo);
+    transition: background-color 0.3s var(--ease-out-expo), color 0.3s ease, box-shadow 0.3s ease, transform 0.3s var(--ease-out-expo), background 0.3s var(--ease-out-expo);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: left 0.3s var(--ease-out-expo);
+    z-index: -1;
+}
+
+.btn:hover::before {
+    left: 100%;
 }
 
 .btn-primary {
-    background-color: var(--color-primary);
+    background: var(--gradient-primary);
     color: #ffffff;
-    box-shadow: 0 14px 35px rgba(47, 157, 91, 0.35);
+    box-shadow: 0 14px 35px rgba(34, 139, 34, 0.35);
 }
 
 .btn-primary:hover {
-    background-color: var(--color-primary-dark);
-    transform: translateY(-1px);
+    background: linear-gradient(135deg, #1a6b1a 0%, #0d4a0d 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 45px rgba(34, 139, 34, 0.45);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
 }
 
 .btn-outline {
     background-color: #ffffff;
     color: var(--color-primary);
-    border: 1px solid rgba(47, 157, 91, 0.25);
-    padding-inline: 18px;
+    border: 2px solid var(--color-primary);
+    padding: 10px 24px;
 }
 
 .btn-outline:hover {
-    background-color: var(--color-primary);
+    background: var(--color-primary);
     color: #ffffff;
+    transform: translateY(-2px);
 }
 
 .btn.theme-btn {
-    background-color: var(--color-primary);
+    background: var(--gradient-primary);
     color: #ffffff;
     border: none;
+    box-shadow: 0 12px 30px rgba(34, 139, 34, 0.3);
 }
 
 .btn.theme-btn:hover {
-    background-color: var(--color-primary-dark);
+    background: linear-gradient(135deg, #1a6b1a 0%, #0d4a0d 100%);
     color: #ffffff;
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(34, 139, 34, 0.4);
 }
 
 /* Hero - Full-width banner */
@@ -501,12 +534,16 @@ main {
 
 .why-card {
     text-align: center;
-    padding: 20px 16px;
-    transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s ease;
+    padding: 24px 20px;
+    transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s ease, background-color 0.3s ease;
+    border-radius: var(--radius-md);
+    background-color: #f5f5f5;
 }
 
 .why-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-6px);
+    background-color: #ffffff;
+    box-shadow: 0 12px 32px rgba(34, 139, 34, 0.12);
 }
 
 .why-icon {
@@ -591,16 +628,18 @@ main {
 .product-card {
     background-color: var(--color-surface);
     border-radius: var(--radius-md);
-    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 8px 24px rgba(34, 139, 34, 0.08);
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s ease;
+    transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s ease, border-color 0.3s ease;
+    border: 1px solid rgba(34, 139, 34, 0.05);
 }
 
 .product-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 28px 50px rgba(15, 23, 42, 0.12);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(34, 139, 34, 0.15);
+    border-color: rgba(34, 139, 34, 0.15);
 }
 
 .product-image-wrap {
@@ -683,18 +722,19 @@ main {
     background-color: #ffffff;
     border-radius: var(--radius-md);
     border: 1px solid var(--color-border);
-    padding: 18px 18px 20px;
-    box-shadow: 0 16px 32px rgba(15, 23, 42, 0.06);
+    padding: 24px;
+    box-shadow: 0 8px 24px rgba(34, 139, 34, 0.08);
     opacity: 0.8;
     transform: translateY(4px);
-    transition: box-shadow 0.35s var(--ease-out-expo), transform 0.35s var(--ease-out-expo), opacity 0.35s ease, border-color 0.3s ease;
+    transition: box-shadow 0.35s var(--ease-out-expo), transform 0.35s var(--ease-out-expo), opacity 0.35s ease, border-color 0.3s ease, background-color 0.3s ease;
 }
 
 .testimonial-card.is-active {
-    border-color: rgba(47, 157, 91, 0.5);
-    box-shadow: 0 24px 40px rgba(15, 23, 42, 0.12);
+    border-color: rgba(34, 139, 34, 0.3);
+    box-shadow: 0 16px 40px rgba(34, 139, 34, 0.18);
     opacity: 1;
     transform: translateY(0);
+    background-color: #fafbff;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -779,10 +819,23 @@ main {
 /* Newsletter - Join Our Green Community (green block) */
 .newsletter-section.newsletter-green {
     padding: 75px 16px 75px;
-    background: var(--color-primary);
+    background: var(--gradient-primary);
     text-align: center;
     content-visibility: auto;
     contain-intrinsic-size: auto 200px;
+    position: relative;
+    overflow: hidden;
+}
+
+.newsletter-section.newsletter-green::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    pointer-events: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -861,17 +914,20 @@ main {
 
 .btn-subscribe {
     height: 48px;
-    padding-left: 24px;
-    padding-right: 24px;
-    background: #ffffff;
+    padding-left: 28px;
+    padding-right: 28px;
+    background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
     color: var(--color-primary);
-    transition: background-color 0.25s var(--ease-out-expo), color 0.2s ease, transform 0.2s var(--ease-out-expo);
+    font-weight: 600;
+    transition: background-color 0.3s var(--ease-out-expo), color 0.3s ease, transform 0.3s var(--ease-out-expo), box-shadow 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .btn-subscribe:hover {
-    background: rgba(255, 255, 255, 0.9);
+    background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
     color: var(--color-primary-dark);
     transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
 .btn-subscribe:active {
@@ -881,7 +937,7 @@ main {
 /* Footer */
 .site-footer {
     color: #ffffff;
-    background-color: var(--color-footer-bg);
+    background: linear-gradient(135deg, #1f1f1f 0%, #2d2d2d 100%);
     padding: 25px 16px 0px;
     content-visibility: auto;
     contain-intrinsic-size: auto 300px;
@@ -994,13 +1050,16 @@ main {
     height: 40px;
     border-radius: 50%;
     color: #d1d5db;
-    transition: color 0.25s var(--ease-out-expo), background-color 0.25s ease, transform 0.25s var(--ease-out-back);
+    background-color: rgba(255, 255, 255, 0.08);
+    transition: color 0.3s var(--ease-out-expo), background-color 0.3s ease, transform 0.3s var(--ease-out-back);
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .footer-social .social-link:hover {
     color: #ffffff;
-    background-color: rgba(255, 255, 255, 0.15);
-    transform: translateY(-2px);
+    background: linear-gradient(135deg, rgba(34, 139, 34, 0.3) 0%, rgba(34, 139, 34, 0.2) 100%);
+    border-color: rgba(34, 139, 34, 0.4);
+    transform: translateY(-3px);
 }
 
 .footer-social .social-icon {
@@ -1033,22 +1092,25 @@ main {
     padding: 0;
     border: none;
     border-radius: 50%;
-    background-color: var(--color-primary);
+    background: var(--gradient-primary);
     color: #ffffff;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: var(--shadow-soft);
+    box-shadow: 0 8px 24px rgba(34, 139, 34, 0.3);
     opacity: 0;
     visibility: hidden;
     transform: translateY(8px);
     transition: opacity 0.3s var(--ease-out-expo), transform 0.3s var(--ease-out-expo),
-        visibility 0.3s, background-color 0.2s ease;
+        visibility 0.3s, box-shadow 0.3s ease;
+    font-size: 1.2rem;
 }
 
 .back-to-top:hover {
-    background-color: var(--color-primary-dark);
+    background: linear-gradient(135deg, #1a6b1a 0%, #0d4a0d 100%);
+    box-shadow: 0 12px 32px rgba(34, 139, 34, 0.4);
+    transform: translateY(-2px);
 }
 
 .back-to-top:focus-visible {
